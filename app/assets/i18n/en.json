@@ -52,6 +52,11 @@
       "favorites": "Favorites",
       "on": "@:general.on"
     },
+    "receivedToday(plural, param=count)": {
+      "zero": "No files received today",
+      "one": "1 file received today",
+      "other": "{count} files received today"
+    },
     "link": "Receive via link"
   },
   "sendTab": {
