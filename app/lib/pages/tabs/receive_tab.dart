@@ -8,8 +8,10 @@ import 'package:localsend_app/pages/web_share_page.dart';
 import 'package:localsend_app/provider/animation_provider.dart';
 import 'package:localsend_app/provider/local_ip_provider.dart';
 import 'package:localsend_app/provider/network/server/server_provider.dart';
+import 'package:localsend_app/provider/receive_history_provider.dart';
 import 'package:localsend_app/provider/settings_provider.dart';
 import 'package:localsend_app/util/ip_helper.dart';
+import 'package:localsend_app/util/received_today.dart';
 import 'package:localsend_app/widget/animations/initial_fade_transition.dart';
 import 'package:localsend_app/widget/column_list_view.dart';
 import 'package:localsend_app/widget/custom_icon_button.dart';
@@ -98,6 +100,16 @@ class _ReceiveTabState extends State<ReceiveTab> {
                             style: const TextStyle(fontSize: 24),
                             textAlign: TextAlign.center,
                           ),
+                        ),
+                        Consumer(
+                          builder: (context, ref) {
+                            final history = ref.watch(receiveHistoryProvider);
+                            return Text(
+                              t.receiveTab.receivedToday(count: countReceivedToday(history)),
+                              style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                              textAlign: TextAlign.center,
+                            );
+                          },
                         ),
                       ],
                     ),
