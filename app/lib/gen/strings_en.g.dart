@@ -212,6 +212,14 @@ class Translations$receiveTab$en {
   late final Translations$receiveTab$infoBox$en infoBox = Translations$receiveTab$infoBox$en.internal(_root);
   late final Translations$receiveTab$quickSave$en quickSave = Translations$receiveTab$quickSave$en.internal(_root);
 
+  /// en: '(zero) {No files received today} (one) {1 file received today} (other) {{count} files received today}'
+  String receivedToday({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+    count,
+    zero: 'No files received today',
+    one: '1 file received today',
+    other: '${count} files received today',
+  );
+
   /// en: 'Receive via link'
   String get link => 'Receive via link';
 }
